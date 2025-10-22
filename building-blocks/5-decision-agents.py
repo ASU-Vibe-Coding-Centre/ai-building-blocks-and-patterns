@@ -72,25 +72,25 @@ def decision_agent_router(customer_message: str) -> tuple[str, CustomerServiceIn
 
 def handle_product_inquiry(inquiry: str) -> str:
     """Specialized handler for product-related questions."""
-    return f"📦 Product Information: I'll help you with your product question. Our product specialists will provide detailed information about: {inquiry[:50]}..."
+    return f"Product Information: I'll help you with your product question. Our product specialists will provide detailed information about: {inquiry[:50]}..."
 
 
 def handle_technical_support(issue: str, urgency: str) -> str:
     """Specialized handler for technical issues with urgency consideration."""
     if urgency == "high":
-        return f"🚨 URGENT Technical Support: This high-priority issue will be escalated immediately. Issue: {issue[:50]}..."
+        return f"URGENT Technical Support: This high-priority issue will be escalated immediately. Issue: {issue[:100]}..."
     else:
-        return f"🔧 Technical Support: I'll help resolve your technical issue. Our support team will address: {issue[:50]}..."
+        return f"Technical Support: I'll help resolve your technical issue. Our support team will address: {issue[:100]}..."
 
 
 def handle_billing_issue(billing_concern: str) -> str:
     """Specialized handler for billing-related problems."""
-    return f"💳 Billing Department: I'll connect you with our billing specialists to resolve: {billing_concern[:50]}..."
+    return f"Billing Department: I'll connect you with our billing specialists to resolve: {billing_concern[:100]}..."
 
 
 def handle_customer_feedback(feedback: str) -> str:
     """Specialized handler for customer feedback and suggestions."""
-    return f"💬 Thank you for your feedback! We value your input: {feedback[:50]}... This will be shared with our product team."
+    return f"Thank you for your feedback! We value your input: {feedback[:100]}... This will be shared with our product team."
 
 
 if __name__ == "__main__":

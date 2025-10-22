@@ -56,22 +56,22 @@ def agent_with_graceful_failures(reservation_request: str) -> str:
 
         # Try to process complete reservation
         if reservation_data.phone_number and reservation_data.special_requests:
-            return f"✅ Complete reservation processed for {reservation_data.restaurant_name} on {reservation_data.date} at {reservation_data.time} for {reservation_data.party_size} people. Contact: {reservation_data.phone_number}. Special requests: {reservation_data.special_requests}"
+            return f"Complete reservation processed for {reservation_data.restaurant_name} on {reservation_data.date} at {reservation_data.time} for {reservation_data.party_size} people. Contact: {reservation_data.phone_number}. Special requests: {reservation_data.special_requests}"
 
         # Handle partial information gracefully
         elif reservation_data.phone_number:
-            print("⚠️ Some details missing, but we have contact info...")
-            return f"📞 Partial reservation for {reservation_data.restaurant_name} on {reservation_data.date} at {reservation_data.time} for {reservation_data.party_size} people. We'll call {reservation_data.phone_number} to confirm details."
+            print("Some details missing, but we have contact info...")
+            return f"Partial reservation for {reservation_data.restaurant_name} on {reservation_data.date} at {reservation_data.time} for {reservation_data.party_size} people. We'll call {reservation_data.phone_number} to confirm details."
 
         else:
-            print("⚠️ Missing contact information, providing alternative...")
-            return f"📝 Reservation request noted for {reservation_data.restaurant_name} on {reservation_data.date} at {reservation_data.time} for {reservation_data.party_size} people. Please provide a phone number to complete the booking."
+            print("Missing contact information, providing alternative...")
+            return f"Reservation request noted for {reservation_data.restaurant_name} on {reservation_data.date} at {reservation_data.time} for {reservation_data.party_size} people. Please provide a phone number to complete the booking."
 
     except Exception as e:
-        print(f"❌ Extraction failed: {e}, using fallback approach...")
+        print(f"Extraction failed: {e}, using fallback approach...")
         
         # Fallback: Provide general assistance
-        return f"🤝 I understand you'd like to make a restaurant reservation. While I couldn't process all the details from your request: '{reservation_request[:100]}...', I can help you connect with our reservation team who can assist you directly."
+        return f"I understand you'd like to make a restaurant reservation. While I couldn't process all the details from your request: '{reservation_request[:100]}...', I can help you connect with our reservation team who can assist you directly."
 
 
 if __name__ == "__main__":

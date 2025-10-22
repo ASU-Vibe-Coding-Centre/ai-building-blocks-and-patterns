@@ -49,11 +49,11 @@ def agent_with_human_oversight(business_scenario: str) -> None:
 
     # Require human approval for business recommendations
     if request_human_approval(agent_recommendation, "Business Strategy Decision"):
-        print("✅ APPROVED: Recommendation has been approved and will be implemented.")
-        print("📋 Next steps: The approved strategy will be added to the project roadmap.")
+        print("APPROVED: Recommendation has been approved and will be implemented.")
+        print("Next steps: The approved strategy will be added to the project roadmap.")
     else:
-        print("❌ REJECTED: Recommendation was not approved.")
-        print("🔄 Next steps: Please provide feedback for the agent to generate an alternative approach.")
+        print("REJECTED: Recommendation was not approved.")
+        print("Next steps: Please provide feedback for the agent to generate an alternative approach.")
 
 
 def agent_with_content_review(content_request: str) -> None:
@@ -71,11 +71,11 @@ def agent_with_content_review(content_request: str) -> None:
     draft_content = response.output_text
 
     if request_human_approval(draft_content, "Public Marketing Content"):
-        print("✅ APPROVED: Content approved for publication.")
-        print("📢 Next steps: Content will be scheduled for release across marketing channels.")
+        print("APPROVED: Content approved for publication.")
+        print("Next steps: Content will be scheduled for release across marketing channels.")
     else:
-        print("❌ REJECTED: Content requires revision before publication.")
-        print("✏️ Next steps: Please provide specific feedback for content improvements.")
+        print("REJECTED: Content requires revision before publication.")
+        print("Next steps: Please provide specific feedback for content improvements.")
 
 
 if __name__ == "__main__":

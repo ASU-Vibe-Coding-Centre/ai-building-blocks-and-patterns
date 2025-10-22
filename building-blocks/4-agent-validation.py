@@ -48,7 +48,7 @@ def agent_with_validation(user_input: str) -> BookRecommendation:
         input=[
             {
                 "role": "system",
-                "content": "Extract book recommendation details from user input. Provide a rating from 1-5 and explain your reasoning.",
+                "content": "Extract book recommendation details from user input. Provide a rating from 1-5 and explain your reasoning in 200 words or less.",
             },
             {"role": "user", "content": user_input},
         ],
